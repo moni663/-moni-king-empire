@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONI KING EMPIRE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="assets/logo.jpg" alt="MONI KING EMPIRE">
+            <h2>MONI KING EMPIRE</h2>
+        </div>
+        <nav class="main-nav">
+            <a href="#services">Products</a>
+            <a href="#investment">Accounts</a>
+            <a href="#about">About</a>
+            <a href="#mindset">Mindset</a>
+        </nav>
+        <div class="nav-right">
+            <div class="lang-select">EN</div>
+            <a href="login.html" class="btn-outline">Login</a>
+            <a href="signup.html" class="btn-primary">Create Account</a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <span class="small-title">PREMIUM FX & INVESTING</span>
+            <h1>Trade global markets with elite execution and insight.</h1>
+            <p class="description">Fast execution, low spreads, and powerful tools designed for serious traders. Keep your MONI KING EMPIRE identity — trade confidently with our platform.</p>
+            <div class="hero-buttons">
+                <a href="signup.html" class="button-primary">Open Live Account</a>
+                <a href="deposit.html" class="button-secondary">Fund Demo</a>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge">Regulated</div>
+                <div class="badge">Secure Payments</div>
+                <div class="badge">24/7 Support</div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="trade-panel">
+                <div class="trade-header">
+                    <strong>Live Price</strong>
+                    <span class="badge">LIVE</span>
+                </div>
+                <div id="mini_tradingview" class="mini-chart"></div>
+                <div class="trade-actions">
+                    <a href="mt5.html" class="button-secondary">Open MT5</a>
+                    <a href="dashboard.html" class="button-primary">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div>
+            <h2>10,000+</h2>
+            <p>Investors</p>
+        </div>
+        <div>
+            <h2>$25M+</h2>
+            <p>Assets Managed</p>
+        </div>
+        <div>
+            <h2>99%</h2>
+            <p>Client Satisfaction</p>
+        </div>
+        <div>
+            <h2>50+</h2>
+            <p>Countries</p>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Forex Trading</h3>
+                <p>Professional currency trading, analysis, mentorship and live signals.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-robot"></i>
+                <h3>Artificial Intelligence</h3>
+                <p>AI automation, analytics, business acceleration and smart systems.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-building"></i>
+                <h3>Real Estate</h3>
+                <p>Premium property opportunities, land investments and portfolio diversification.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>MetaTrader 5</h3>
+                <p>Trade the markets on MetaTrader 5 with expert signals, automated strategies, and seamless execution.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <h3>Investment Advisory</h3>
+                <p>Personalized wealth plans, strategic guidance and performance optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="investment" id="investment">
+        <h2>Investment Plans</h2>
+        <div class="plans">
+            <div class="plan">
+                <h3>Starter</h3>
+                <h1>$100</h1>
+                <ul>
+                    <li>Trading Basics</li>
+                    <li>Community Access</li>
+                    <li>Market Updates</li>
+                </ul>
+                <a href="signup.html" class="plan-button">Start Now</a>
+            </div>
+            <div class="plan featured">
+                <h3>Professional</h3>
+                <h1>$500</h1>
+                <ul>
+                    <li>Trading Academy</li>
+                    <li>AI Tools</li>
+                    <li>VIP Signals</li>
+                    <li>Mentorship</li>
+                </ul>
+                <a href="signup.html" class="plan-button">Join Now</a>
+            </div>
+            <div class="plan">
+                <h3>Enterprise</h3>
+                <h1>Custom</h1>
+                <ul>
+                    <li>Business Consulting</li>
+                    <li>AI Integration</li>
+                    <li>Investment Advisory</li>
+                </ul>
+                <a href="#contact" class="plan-button">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="chart-section">
+        <h2>Live TradingView Chart</h2>
+        <div class="tradingview-widget-container">
+            <div id="tradingview_chart"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About MONI KING EMPIRE</h2>
+        <p>MONI KING EMPIRE blends elite trading, digital finance and strategic investing in one luxurious platform. We help high-achievers scale wealth through innovation, intelligence and premium market access.</p>
+    </section>
+
+    <section class="mindset" id="mindset">
+        <h2>Forex Trading Mindset</h2>
+        <p>Master the mental edge of professional trading before you take the next step. This guide is built to help you trade with discipline, consistency, and confidence.</p>
+        <div class="mindset-grid">
+            <div class="mindset-card">
+                <h3>Business Mindset</h3>
+                <p>Trade like a business with a plan, journal, and repeatable process.</p>
+            </div>
+            <div class="mindset-card">
+                <h3>Risk Management</h3>
+                <p>Protect capital first, then seek gains through controlled exposure.</p>
+            </div>
+            <div class="mindset-card">
+                <h3>Patience & Discipline</h3>
+                <p>Wait for high-probability setups and avoid emotional entries.</p>
+            </div>
+            <div class="mindset-card">
+                <h3>Long-Term Growth</h3>
+                <p>Focus on steady profitable performance, not quick wins.</p>
+            </div>
+        </div>
+        <div class="mindset-actions">
+            <a href="book.html" class="button-primary">Buy the Mindset Guide</a>
+            <a href="deposit.html" class="button-secondary">Pay First, Get the Book</a>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-grid">
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> monikhing89@gmail.com</p>
+                <p><i class="fab fa-instagram"></i> Instagram: @monikhing0596</p>
+                <p><i class="fab fa-tiktok"></i> TikTok: @monikhing0596</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">
+            <h2>MONI KING EMPIRE</h2>
+            <p>Luxury investing with precision, performance and elite service.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#investment">Investments</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <a href="https://wa.me/233256688812" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js');
+            });
+        }
+    </script>
+</body>
+</html>

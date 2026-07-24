@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindset Guide | MONI KING EMPIRE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-box">
+        <img src="assets/logo.jpg" class="auth-logo" alt="Logo">
+        <h1>Forex Profit Mindset</h1>
+        <p>Purchase access to the complete mindset guide and unlock the copy after payment is confirmed.</p>
+        <div class="book-details">
+            <p><strong>What you get:</strong></p>
+            <ul>
+                <li>Pro trader mindset blueprint</li>
+                <li>Risk management strategies</li>
+                <li>Discipline and consistency systems</li>
+                <li>How to trade like a business</li>
+            </ul>
+        </div>
+        <button id="payBook" class="button-primary">Pay Now to Unlock</button>
+        <p class="auth-links">Already paid? <a href="login.html">Login</a></p>
+        <a href="index.html" class="back-home">← Back Home</a>
+    </div>
+    <script>
+        document.getElementById('payBook').addEventListener('click', function() {
+            localStorage.setItem('purchaseIntent', 'bookGuide');
+            window.location.href = 'deposit.html';
+        });
+    </script>
+</body>
+</html>
