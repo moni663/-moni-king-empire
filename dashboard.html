@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | MONI KING EMPIRE</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="dashboard-header">
+    <div class="logo">
+        <img src="assets/logo.jpg" alt="Logo">
+        <h2>MONI KING EMPIRE</h2>
+    </div>
+    <nav class="dashboard-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="deposit.html">Deposit</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+<section class="dashboard">
+    <h1>Welcome to MONI KING EMPIRE</h1>
+    <p>Your investment dashboard is ready. Manage your account, track performance, and access your portfolio tools.</p>
+    <div class="cards">
+        <div class="card">
+            <h2>Account Balance</h2>
+            <p id="accountBalance">$0.00</p>
+        </div>
+        <div class="card">
+            <h2>Demo Funding</h2>
+            <p id="demoFunding">Free training balance</p>
+        </div>
+        <div class="card">
+            <h2>Total Profit</h2>
+            <p id="totalProfit">$0.00</p>
+        </div>
+        <div class="card">
+            <h2>Total Loss</h2>
+            <p id="totalLoss">$0.00</p>
+        </div>
+    </div>
+    <div class="dashboard-actions">
+        <a href="deposit.html" class="action-btn">Deposit Funds</a>
+        <a href="withdraw.html" class="action-btn">Withdraw</a>
+        <a href="mt5.html" class="action-btn">MetaTrader 5</a>
+        <a href="profile.html" class="action-btn">View Profile</a>
+    </div>
+    <div class="activity-panel">
+        <div class="activity-header">
+            <h2>Trade Activity</h2>
+            <p>Record profit and loss, track usage of demo funds, and build your trading habits.</p>
+        </div>
+        <form id="activityForm" class="activity-form">
+            <select id="activityType" required>
+                <option value="profit">Profit</option>
+                <option value="loss">Loss</option>
+            </select>
+            <input type="number" id="activityAmount" min="1" placeholder="Amount" required>
+            <input type="text" id="activityDescription" placeholder="Description (e.g. EUR/USD trade)" required>
+            <button type="submit" class="action-btn">Record Activity</button>
+        </form>
+        <p id="activityNotice" class="activity-notice">Use demo funds to practice trading and log every gain or loss.</p>
+        <div class="activity-list" id="activityFeed"></div>
+    </div>
+    <div class="user-info">
+        <p>Logged in as: <strong id="userEmail"></strong></p>
+    </div>
+    <button id="logoutBtn" class="logout">Logout</button>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+function formatCurrency(value) {
+    return '$' + Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderActivities(activities) {
+    const feed = document.getElementById('activityFeed');
+    feed.innerHTML = '';
+    if (!activities || activities.length === 0) {
+        feed.innerHTML = '<p class="no-activity">No trade activity recorded yet.</p>';
+        return;
+    }
+
+    activities.slice(0, 8).forEach(activity => {
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+        item.innerHTML = `
+            <div>
+                <strong>${activity.type.toUpperCase()}</strong>
+                <p>${activity.description}</p>
+            </div>
+            <div>
+                <span>${formatCurrency(activity.amount)}</span>
+                <small>${activity.date}</small>
+            </div>
+        `;
+        feed.appendChild(item);
+    });
+}
+
+async function renderDashboard(user) {
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('accountBalance').textContent = formatCurrency(user.balance || 0);
+    document.getElementById('demoFunding').textContent = user.demo ? 'Free demo balance' : 'Live account';
+    document.getElementById('totalProfit').textContent = formatCurrency(user.totalProfit || 0);
+    document.getElementById('totalLoss').textContent = formatCurrency(user.totalLoss || 0);
+    renderActivities(user.activity || []);
+}
+
+async function checkUser() {
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) {
+        window.location.href = 'login.html';
+        return;
+    }
+    renderDashboard(data.user);
+}
+
+document.getElementById('activityForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const type = document.getElementById('activityType').value;
+    const amount = document.getElementById('activityAmount').value;
+    const description = document.getElementById('activityDescription').value.trim();
+    const notice = document.getElementById('activityNotice');
+
+    const { data, error } = await supabase.auth.recordActivity({ type, amount, description });
+    if (error) {
+        notice.textContent = error.message;
+        return;
+    }
+
+    notice.textContent = 'Trade activity recorded successfully.';
+    document.getElementById('activityAmount').value = '';
+    document.getElementById('activityDescription').value = '';
+    renderDashboard(data.user);
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    window.location.href = 'login.html';
+});
+
+checkUser();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt | MONI KING EMPIRE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-box">
+        <img src="assets/logo.jpg" class="auth-logo" alt="Logo">
+        <h1>Payment Confirmed</h1>
+        <p>Your deposit has been recorded successfully. Download your Forex mindset guide below.</p>
+        <div class="book-details">
+            <p><strong>Purchase Summary</strong></p>
+            <div id="receiptInfo"></div>
+        </div>
+        <a id="downloadGuide" href="mindset-guide.pdf" download class="button-primary">Download Guide</a>
+        <a href="dashboard.html" class="button-secondary">Go to Dashboard</a>
+        <a href="index.html" class="back-home">← Back Home</a>
+    </div>
+    <script>
+        const receiptInfo = document.getElementById('receiptInfo');
+        const purchase = localStorage.getItem('lastPurchase');
+        if (purchase) {
+            const info = JSON.parse(purchase);
+            receiptInfo.innerHTML = `
+                <p><strong>Item:</strong> ${info.item}</p>
+                <p><strong>Amount:</strong> $${info.amount}</p>
+                <p><strong>Method:</strong> ${info.method}</p>
+                <p><strong>Date:</strong> ${info.date}</p>
+            `;
+        } else {
+            receiptInfo.innerHTML = '<p>No purchase found. Please complete the payment first.</p>';
+            document.getElementById('downloadGuide').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "MONI KING EMPIRE",
+  "short_name": "MONI KING EMPIRE",
+  "description": "Luxury forex and investing app with demo trading and mindset resources.",
+  "icons": [
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#d4af37",
+  "orientation": "portrait-primary"
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | MONI KING EMPIRE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="dashboard-header">
+    <div class="logo">
+        <img src="assets/logo.jpg" alt="Logo">
+        <h2>MONI KING EMPIRE</h2>
+    </div>
+    <nav class="dashboard-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="deposit.html">Deposit</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="profile.html" class="active">Profile</a>
+    </nav>
+</header>
+<section class="dashboard">
+    <h1>Your Profile</h1>
+    <p>View and manage your personal account information and security settings.</p>
+    <div class="profile-grid">
+        <div class="profile-card">
+            <h3>Account Info</h3>
+            <p><strong>Email:</strong> <span id="profileEmail">user@example.com</span></p>
+            <p><strong>Membership:</strong> Starter</p>
+            <p><strong>Joined:</strong> 2026</p>
+        </div>
+        <div class="profile-card">
+            <h3>Security</h3>
+            <p>Two-factor authentication is not enabled.</p>
+            <p>Keep your account secure by using a strong password and secure device.</p>
+        </div>
+    </div>
+    <div class="form-panel">
+        <h2>Update Profile</h2>
+        <form id="profileForm">
+            <label for="newName">Full Name</label>
+            <input type="text" id="newName" placeholder="Enter your full name" required>
+            <label for="newEmail">Email Address</label>
+            <input type="email" id="newEmail" placeholder="Enter your email" required>
+            <button type="submit">Save Profile</button>
+        </form>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+async function requireAuth() {
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    document.getElementById('profileEmail').textContent = data.user.email;
+    return true;
+}
+
+document.getElementById('profileForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (!(await requireAuth())) return;
+    document.getElementById('profileEmail').textContent = document.getElementById('newEmail').value;
+    alert('Profile updated successfully.');
+});
+
+requireAuth();
+</script>
+</body>
+</html>

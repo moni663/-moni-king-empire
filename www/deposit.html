@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deposit | MONI KING EMPIRE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="dashboard-header">
+    <div class="logo">
+        <img src="assets/logo.jpg" alt="Logo">
+        <h2>MONI KING EMPIRE</h2>
+    </div>
+    <nav class="dashboard-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="deposit.html" class="active">Deposit</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+<section class="dashboard">
+    <h1>Deposit Funds</h1>
+    <p>Add money to your account and start investing in wealth-building opportunities.</p>
+    <div class="form-panel">
+        <h2>Deposit</h2>
+        <form id="depositForm">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" min="1" placeholder="Enter amount" required>
+            <label for="method">Payment Method</label>
+            <select id="method" required>
+                <option value="">Select a method</option>
+                <option value="bank">Bank Transfer</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="telecel">Telecel GH</option>
+                <option value="crypto">Crypto Transfer</option>
+            </select>
+            <label for="phoneNumber">Phone Number</label>
+            <input type="tel" id="phoneNumber" placeholder="+233 24 123 4567" required>
+            <label for="verificationCode">Verification Code</label>
+            <input type="text" id="verificationCode" maxlength="6" placeholder="Enter 6-digit code" required>
+            <label for="confirmEmail">Confirm Email</label>
+            <input type="email" id="confirmEmail" placeholder="Enter your email again" required>
+            <label for="idType">ID Type</label>
+            <select id="idType" required>
+                <option value="">Select ID type</option>
+                <option value="passport">Passport</option>
+                <option value="national_id">National ID</option>
+                <option value="driver_license">Driver's License</option>
+            </select>
+            <label for="idNumber">ID Number</label>
+            <input type="text" id="idNumber" placeholder="Enter your ID number" required>
+            <button type="submit">Deposit Now</button>
+        </form>
+        <p id="depositNotice">Your deposit request will be processed securely with phone, email and ID verification.</p>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+async function requireAuth() {
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    return data.user;
+}
+
+document.getElementById('depositForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const user = await requireAuth();
+    if (!user) return;
+
+    const amount = document.getElementById('amount').value;
+    const method = document.getElementById('method').value;
+    const phoneNumber = document.getElementById('phoneNumber').value.trim();
+    const verificationCode = document.getElementById('verificationCode').value.trim();
+    const confirmEmail = document.getElementById('confirmEmail').value.trim().toLowerCase();
+    const idType = document.getElementById('idType').value;
+    const idNumber = document.getElementById('idNumber').value.trim();
+    const purchaseIntent = localStorage.getItem('purchaseIntent');
+    const notice = document.getElementById('depositNotice');
+
+    if (!phoneNumber || !verificationCode || !confirmEmail || !idType || !idNumber) {
+        notice.textContent = 'Please complete all phone, verification, email and ID fields.';
+        return;
+    }
+
+    if (!/^\+?\d{7,15}$/.test(phoneNumber)) {
+        notice.textContent = 'Enter a valid international phone number with country code.';
+        return;
+    }
+
+    if (!/^\d{4,6}$/.test(verificationCode)) {
+        notice.textContent = 'Verification code must be 4-6 digits.';
+        return;
+    }
+
+    if (confirmEmail !== user.email.toLowerCase()) {
+        notice.textContent = 'The email confirmation must match your registered email.';
+        return;
+    }
+
+    if (purchaseIntent === 'bookGuide') {
+        localStorage.removeItem('purchaseIntent');
+        localStorage.setItem('bookPurchased', 'true');
+        localStorage.setItem('lastPurchase', JSON.stringify({
+            item: 'Forex Profit Mindset Guide',
+            amount,
+            method,
+            phoneNumber,
+            idType,
+            idNumber,
+            date: new Date().toLocaleString()
+        }));
+        window.location.href = 'receipt.html';
+        return;
+    }
+
+    notice.textContent = `Deposit request for $${amount} via ${method} received. Verification details submitted.`;
+});
+
+requireAuth();
+</script>
+</body>
+</html>
